@@ -1,3 +1,4 @@
+import { useState } from "react"
 import "./Home.css";
 import { FilmeCard } from "../components/FilmeCard";
 
@@ -32,13 +33,49 @@ const filmes = [
   { id: 4, titulo: 'Interestelar', genero: 'FICCAO_CIENTIFICA', duracaoMinutos: 169,
     urlPoster: 'https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg',
     descricao: 'Exploradores viajam através de um buraco de minhoca para salvar a humanidade.' },
+      { id: 5, titulo: 'Barbie', genero: 'COMEDIA', duracaoMinutos: 114,
+    urlPoster: 'https://image.tmdb.org/t/p/w500/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg',
+    descricao: 'Barbie embarca em uma aventura no mundo real para descobrir seu verdadeiro propósito.' },
+
+  { id: 6, titulo: 'Homem-Aranha: Através do Aranhaverso', genero: 'ANIMACAO', duracaoMinutos: 140,
+    urlPoster: 'https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg',
+    descricao: 'Miles Morales atravessa diferentes dimensões e encontra diversas versões do Homem-Aranha.' },
+
+  { id: 7, titulo: 'Batman', genero: 'ACAO', duracaoMinutos: 176,
+    urlPoster: 'https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg',
+    descricao: 'Batman investiga uma série de crimes misteriosos que ameaçam Gotham City.' },
+
+  { id: 8, titulo: 'Top Gun: Maverick', genero: 'ACAO', duracaoMinutos: 130,
+    urlPoster: 'https://image.tmdb.org/t/p/w500/62HCnUTziyWcpDaBO2i1DX17ljH.jpg',
+    descricao: 'Maverick retorna para treinar uma nova geração de pilotos em uma missão perigosa.' },
 ];
 
 export const Home = () => {
+
+  const [search, setSearch] = useState("");
+
+  const filteredFilmes = filmes.filter((filme) => {
+
+    const matchesSearch = filme.titulo.toLowerCase().includes(search.toLowerCase()) || (filme.descricao && filme.descricao.toLowerCase().includes(search.toLowerCase()));
+
+    return matchesSearch;
+  })
+
   return (
     <div className="container">
       <div className="pagfe-header catalog-header">
         <h2 className="catalog-title">Nosso Catálogo</h2>
+
+        <div className="catalog-filters">
+          <div className="filter-search">
+            <input type="text" 
+              className="form-control"
+              placeholder="Pesquisar filmes por Titulo ou descrição..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+        </div>
       </div>
 
       {/* <div className="movie-grid">
@@ -59,9 +96,9 @@ export const Home = () => {
         {filmes.length} {filmes.length === 1 ? "filme" : "filmes"} em cartaz.
       </p>
 
-      {filmes.length > 0 ? (
+      {filteredFilmes.length > 0 ? (
         <div className="movie-grid">
-          {filmes.map((filme) => (
+          {filteredFilmes.map((filme) => (
 <FilmeCard 
         key={filme.id}
         titulo={filme.titulo}
