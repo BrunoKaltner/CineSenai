@@ -1,5 +1,6 @@
-import { Form } from "react-router-dom";
+// Arquivo que contem as rotas para se comunicar com o backend
 
+// Token para Login
 const getAuthHeaders = () => {
   const token = localStorage.getItem("token");
 
@@ -60,7 +61,7 @@ export const api = {
 
     buscarPorId: (id) => request(`/api/filmes/${id}`),
 
-    criar: (filme) => request("/api/fimes", {method: 'POST', body: JSON.stringify(filme)}),
+    criar: (filme) => request("/api/filmes", {method: 'POST', body: JSON.stringify(filme)}),
 
     atualizar: (id, filme) => request(`/api/filmes/${id}`, {method: 'PUT', body: JSON.stringify(filme)}),
 
@@ -82,6 +83,31 @@ export const api = {
   },
 
   sessoes: {
-    
-  }
+    // listarPorFilme e listarPorData                      QUERY PARAMETERS
+    listarPorFilme: (filmeId) => request(`/api/sessoes/filmeId=${filmeId}`),
+    listarPorData: (data) => request(`/api/sessoes?data${data}`),
+    listarAssentos: (id) => request (`/api/sessoes/${id}/assentos`),
+    // buscarPorId, criar e deletar
+    buscarPorId: (id) => request(`/api/sessoes/${id}`),
+    criar: (filme) => request("/api/sessoes", {method: 'POST', body: JSON.stringify(filme)}),
+    deletar: (id) => request(`/api/sessoes/${id}`, {method: 'DELETE'}),
+  },
+
+    avaliacoes: {
+    listar: (filmeId) => request(`/api/filmes/${filmeId}/avaliacoes`),
+    criar: (filmeId, avaliacao) => request(`/api/filmes/${filmeId}/avaliacoes`, {method: 'POST', body: JSON.stringify(avaliacao)}),
+    },
+
+
+    admin: {
+      listarReservas: () => (`/api/admin/reservas`),
+      gerarRelatorio: () => (`/api/admin/reservas`),
+      promoverUsuario: (id) => (`/api/admin/usuarios/${id}/promover`, {method: 'PATCH'}),
+    },
+
+    reservas: {
+      listarMinhas: () => request("/api/reservas/minhas"),
+      cancelar: (id) => request(`/api/reservas/${id}`, {method: "DELETE"}),
+      criar: (sessaoId, assentoIds) => request(`/api/reservas`, {method: "POST", body: JSON.stringify({sessaoId, assentoIds})})
+    },
 };
