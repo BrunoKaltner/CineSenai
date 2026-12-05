@@ -205,6 +205,7 @@ export const Home = () => {
           {filteredFilmes.map((filme) => (
             <FilmeCard
               key={filme.id}
+              id={filme.id}
               titulo={filme.titulo}
               genero={filme.genero}
               duracaoMinutos={filme.duracaoMinutos}

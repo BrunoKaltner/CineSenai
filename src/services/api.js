@@ -84,7 +84,7 @@ export const api = {
 
   sessoes: {
     // listarPorFilme e listarPorData                      QUERY PARAMETERS
-    listarPorFilme: (filmeId) => request(`/api/sessoes/filmeId=${filmeId}`),
+    listarPorFilme: (filmeId) => request(`/api/sessoes?filmeId=${filmeId}`),
     listarPorData: (data) => request(`/api/sessoes?data${data}`),
     listarAssentos: (id) => request (`/api/sessoes/${id}/assentos`),
     // buscarPorId, criar e deletar
